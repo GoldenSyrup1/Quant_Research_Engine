@@ -84,3 +84,25 @@ python research/scripts/mom001_robustness_report.py
 ```
 
 The generator verifies the configuration-recorded source-data checksums and writes deterministic tables plus `manifest.json` to `research/results/MOM-001-robustness/`. It never changes `experiments/MOM-001/`. The manifest records source/output checksums, calculation settings, software versions, and the generation time.
+
+## Other research tracks
+
+This repository also contains research tracks separate from the momentum
+backtest documented above, each with its own directory and findings. They
+are feasibility and infrastructure work, not extensions of MOM-001's
+results:
+
+- **UNIV** (`research/momentum/UNIV-*`) — point-in-time, survivorship-bias-aware
+  universe construction feasibility; no universe has been purchased or built.
+- **MICRO** (`research/microstructure/`) — ASX/Cboe market-microstructure
+  feasibility, independent of momentum research; currently on hold pending
+  a vendor-permissions clarification.
+- **PAPER** (`src/paper_trading/`) — a deterministic, offline paper-trading
+  ledger and execution simulator for shadow portfolios. No broker
+  connection, real trade, or live capital is involved; its existence is
+  not evidence of any strategy's performance.
+- **CAPITAL** (`research/capital/`) — feasibility of a repeatable investment
+  process at this project's actual capital constraints (AUD $50 long-term /
+  $20 short-term / $30 protected reserve), covering execution economics,
+  approach comparison, MOM-001's applicability at this capital size, and
+  required evidence gates. See `research/capital/CAPITAL-001_feasibility.md`.
