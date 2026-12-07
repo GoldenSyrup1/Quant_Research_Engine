@@ -106,3 +106,9 @@ results:
   $20 short-term / $30 protected reserve), covering execution economics,
   approach comparison, MOM-001's applicability at this capital size, and
   required evidence gates. See `research/capital/CAPITAL-001_feasibility.md`.
+- **POLY** (`research/polymarket/`) — feasibility of a Polymarket
+  merge-arbitrage strategy, opened to check a social-media profit claim;
+  independent of the ASX momentum research above. Found a NO-GO on live
+  execution from Australia under current Polymarket geoblocking policy, and
+  an unresolved data-availability question for historical opportunity
+  estimation. See `research/polymarket/README.md`.
