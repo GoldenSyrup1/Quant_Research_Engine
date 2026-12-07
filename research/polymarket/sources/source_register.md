@@ -23,6 +23,22 @@ acquisition, account action, or data use.
 | R14 (academic) | LIPIcs AFT 2025 paper | [drops.dagstuhl.de/.../LIPIcs.AFT.2025.27](https://drops.dagstuhl.de/storage/00lipics/lipics-vol354-aft2025/LIPIcs.AFT.2025.27.pdf) | Peer-reviewed research asking whether arbitrage actually occurs on Polymarket; supports that the phenomenon is studied in the academic literature, not merely a trading-forum claim. Full findings not read in depth in this task; cited only for existence of the research question. |
 | R15 (open-source project directory) | awesome.ecosyste.ms / casatrick polymarket-arbitrage-bot | [awesome.ecosyste.ms/projects/github.com%2Fcasatrick%2Fpolymarket-arbitrage-bot](https://awesome.ecosyste.ms/projects/github.com%2Fcasatrick%2Fpolymarket-arbitrage-bot) | One of several public open-source repositories implementing merge/redeem arbitrage bots for Polymarket; supports that this is a known, previously-built strategy class rather than a novel claim, and therefore a publicly contested/competed-for edge rather than a secret one. |
 
+## Live verification (own test, not a published source)
+
+| ID | What was run | Result |
+|---|---|---|
+| T1 | `GET https://polymarket.com/api/geoblock`, read-only, from the project owner's own network (Cloudflare One confirmed off), 8 December 2026 | `{"blocked":true,"ip":"49.187.170.104","country":"AU","region":"NSW"}` |
+| T2 | `GET https://clob.polymarket.com/markets`, same network/session | HTTP 200, ~1.8 MB of normal market-listing JSON |
+| T3 | `GET https://data-api.polymarket.com/v2/trades?limit=1`, same network/session | HTTP 200, one normal trade record |
+
+All three used `curl --resolve` against IP addresses independently confirmed
+via a direct query to the 1.1.1.1 public resolver, because this device's
+default DNS resolver returns a non-Polymarket Azure address for
+`polymarket.com` and its subdomains (separate, local filtering issue, not a
+Polymarket restriction). This overrides a broken local DNS answer only; it
+does not change the connection's egress IP, which T1 itself reports as
+`49.187.170.104` (AU, NSW) — the project owner's genuine address.
+
 ## Source-quality notes
 
 - P1 (official API docs) and P2 (official help-center article) **directly

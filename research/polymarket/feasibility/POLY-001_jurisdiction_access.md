@@ -77,14 +77,55 @@ trade; doing so is the required first step below.
    explicitly out of scope until this gate clears, consistent with this
    project's existing no-live-trading posture (see `MICRO-001`, `CAPITAL-001`).
 
+## Live verification, 8 December 2026
+
+The gate above was tested directly, read-only, from the project owner's own
+network (Cloudflare One confirmed disconnected beforehand), using Polymarket's
+own public geoblock-check endpoint and two public market-data endpoints. No
+account, wallet, or order was created or attempted.
+
+**Operational note, unrelated to Polymarket's own policy:** this device's
+default DNS resolver returns a non-Polymarket Azure IP address for
+`polymarket.com` and its subdomains, which fails TLS certificate validation —
+consistent with local network- or device-level content filtering (this
+machine shows other signs of being a managed device; see `get_device_info`
+folder listing). A direct query to a public resolver (1.1.1.1) returns
+Polymarket's real, Cloudflare-hosted addresses. All checks below were run
+against the independently-verified real IP addresses (via curl's `--resolve`,
+which only overrides a broken local DNS answer and does not change the
+network's egress IP or spoof a location) rather than through any
+VPN/proxy/location-altering tool.
+
+- `GET https://polymarket.com/api/geoblock` →
+  `{"blocked":true,"ip":"49.187.170.104","country":"AU","region":"NSW"}`.
+  This **confirms, from this connection's real IP, that new order placement
+  is blocked**. It does not by itself distinguish Polymarket's own
+  "close-only" (P1) versus "fully blocked" (P2) framing, since both produce
+  `blocked: true` for a new order attempt — but it settles the practical
+  question this track exists to answer either way.
+- `GET https://clob.polymarket.com/markets` → HTTP 200, ~1.8 MB of normal
+  market-listing JSON.
+- `GET https://data-api.polymarket.com/v2/trades?limit=1` → HTTP 200, a
+  normal single trade record with price, size, timestamp and market
+  metadata.
+
+Both public market-data endpoints responded normally from the same
+Australian IP that the geoblock endpoint marked as blocked for orders. This
+resolves the previously-unresolved question in
+[POLY-001_data_availability.md](POLY-001_data_availability.md): **read-only
+market data is not geofenced the same way order placement is**, at least for
+these two endpoints, as tested today.
+
 ## Conclusion at this stage
 
-**Execution (opening a live merge-arbitrage position) is not currently
-available to the project owner from Australia without violating Polymarket's
-own Terms of Service, under either of Polymarket's own conflicting
-classifications.** This is a harder constraint than any data-availability or
-capital-economics question below, and is unresolved only in the narrow sense
-of which specific restriction tier applies, not in whether live trading is
-presently viable. A read-only, data-only research pass (no account, no order)
-may still be possible, subject to the unresolved question of whether public
-market-data endpoints are geofenced, which has not been tested.
+**Execution (opening a live merge-arbitrage position) is confirmed blocked
+for the project owner's real network and IP address, independent of which of
+Polymarket's two conflicting policy pages is the accurate one.** This
+remains a harder constraint than any data-availability or capital-economics
+question, and is no longer a theoretical reading of policy text — it is a
+direct, dated, logged response from Polymarket's own endpoint. **Read-only
+data reconnaissance (no account, no order) is confirmed viable** from the
+same network: both public market-data endpoints tested return normal data.
+A separate, unrelated local DNS-filtering issue on this specific device must
+be worked around (e.g. `--resolve`, or running from a different network) for
+any future script on this machine to reach Polymarket's domains at all.

@@ -8,9 +8,9 @@ six hours via Polymarket merge arbitrage), not to implement that bot.
 
 ## Executive assessment
 
-**Conclusion: NO GO on live execution from Australia under current
-Polymarket policy; CONDITIONAL GO on read-only data reconnaissance, pending
-one unresolved check.**
+**Conclusion: NO GO on live execution from Australia, confirmed by a live
+read-only check against Polymarket's own endpoint on 8 December 2026; GO on
+read-only data reconnaissance, also confirmed live.**
 
 Two findings decide this, independent of each other:
 
@@ -20,8 +20,11 @@ Two findings decide this, independent of each other:
    Australia as fully blocked. Under either reading, opening a new paired
    position from Australia is not currently available without a VPN, which
    Polymarket's own terms prohibit and which this project does not propose
-   using. This alone rules out live execution of the strategy as described,
-   regardless of any other finding below. See
+   using. **Confirmed live on 8 December 2026**: a direct, read-only call to
+   Polymarket's own geoblock-check endpoint from the project owner's real
+   network returned `blocked: true` for `country: AU`. This alone rules out
+   live execution of the strategy as described, regardless of any other
+   finding below. See
    [jurisdiction and access feasibility](feasibility/POLY-001_jurisdiction_access.md).
 2. **Data.** The specific mechanism in the post (buy YES+NO when their sum is
    under $1, merge for a risk-free $1) is real and independently documented,
@@ -41,12 +44,12 @@ evidence the strategy is fake.
 
 ## Required gate before further work
 
-1. Resolve the jurisdiction conflict directly (Polymarket's own IP-geoblock
-   check endpoint, or the current Terms of Service itself), and separately
-   confirm whether read-only market-data endpoints are geofenced at all —
-   neither is confirmed today. Do this without creating an account, wallet,
-   or order.
-2. If data access is clear: choose and run one of the two data-availability
+1. ~~Resolve the jurisdiction conflict and confirm whether read-only
+   market-data endpoints are geofenced.~~ **Done, 8 December 2026**: order
+   placement is blocked from this network; read-only market data is not. See
+   the live-verification section of
+   [jurisdiction and access feasibility](feasibility/POLY-001_jurisdiction_access.md).
+2. Data access is clear: choose and run one of the two data-availability
    paths (trade-print proxy or live polling window), log raw responses, and
    apply the data-acceptance checks before computing anything.
 3. Only after 1–2: produce an opportunity-frequency and realistic-fill-size
