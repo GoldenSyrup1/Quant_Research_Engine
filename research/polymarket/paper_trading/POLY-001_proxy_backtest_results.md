@@ -147,6 +147,35 @@ headline dollar figures above should not be read as a credible estimate of
 real, capturable profit — they are superseded by this result as the better
 evidence, and are kept above only for the methodological record.
 
+## Follow-up: 15-minute series, faster polling — same null result
+
+To check (a) and (b) above, a second live poll ran against
+`btc-updown-15m` (not `5m`) at a **tighter 1.5-second interval** (vs. the
+first run's 3 seconds), for 30 minutes (8 December 2026, ~04:21–04:51 UTC),
+logged to `research/polymarket/results/live_poll_15m_fast.jsonl`.
+
+**Result: 1,344 valid snapshots across 5 markets, zero errors, zero
+instances of a positive edge.** Minimum `sum_best_asks` was again exactly
+**$1.00**; average **$1.0134** — essentially the same picture as the 5m
+series.
+
+This also let us check the "faster first-mover" hypothesis directly: if the
+book were flickering through brief sub-3-second arb windows between polls,
+consecutive 1.5-second snapshots of the same market should show the best
+ask changing often. They did not — one representative market logged 448
+consecutive polls with its best asks (0.51 Up / 0.51 Down) changing exactly
+**once** across the whole 15-minute market lifetime. The book here is
+static for long stretches, not a fast-moving target slipping between polls.
+That weakens (a) as an explanation: it is not that a 1.5-3 second poll is
+too slow to catch a flickering edge — the book mostly is not moving at all,
+and when it does sit still it sits well above $1 (not under it).
+
+**Combined conclusion (both series, both poll speeds): no evidence of a
+real, capturable YES+NO merge-arb edge was found on BTC Up/Down markets in
+this sampling.** Point (b) above (other Polymarket market types) remains
+untested and is out of scope for this track, which was opened specifically
+to check the BTC Up/Down claim.
+
 ## Code
 
 - `research/polymarket/src/http_client.py` — shared HTTP client; documents
@@ -155,5 +184,6 @@ evidence, and are kept above only for the methodological record.
 - `research/polymarket/src/btc_updown_markets.py` — enumerates the
   `btc-updown-{5m,15m}-{epoch}` market series (discovered empirically, not
   documented by Polymarket).
-- `research/polymarket/src/proxy_backtest.py` — this document's results.
-- `research/polymarket/src/live_poller.py` — the running live poll.
+- `research/polymarket/src/proxy_backtest.py` — the proxy backtest results above.
+- `research/polymarket/src/live_poller.py` — both live polls (5m/3s and
+  15m/1.5s) above.

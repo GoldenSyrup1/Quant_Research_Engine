@@ -42,18 +42,22 @@ assessment in either direction. The "raw log" it showed does not match real
 parameter — both are treated as indications of promotional framing, not as
 evidence the strategy is fake.
 
-**Update, 8 December 2026 — economic viability now looks weak.** A
-trade-print proxy backtest initially flagged large theoretical
+**Update, 8 December 2026 — economic viability looks absent, not just weak.**
+A trade-print proxy backtest initially flagged large theoretical
 opportunity (see
 [proxy backtest results](paper_trading/POLY-001_proxy_backtest_results.md)),
-but a one-hour *live order-book* poll — the actual resting best-ask on
-both sides, not a proxy — found **zero** instances of an exploitable
-sum-under-$1 window across 1,962 clean samples; the book averaged $1.01.
-The proxy's numbers are very likely an artifact of matching trade prints
-that were never simultaneously fillable, not real opportunity. Combined
-with the confirmed jurisdiction block below, this track does not currently
+but two live order-book polls — the actual resting best-ask on both sides,
+not a proxy — found **zero** instances of an exploitable sum-under-$1
+window: one hour on `btc-updown-5m` (1,962 clean samples, avg $1.0101) and
+30 minutes on `btc-updown-15m` at a faster 1.5s interval (1,344 clean
+samples, avg $1.0134). The faster poll also argues against "just too slow
+to catch it": the book mostly sat still between polls rather than flicking
+through a brief window, and when still, it sat above $1, not below. The
+proxy's original numbers are very likely an artifact of matching trade
+prints that were never simultaneously fillable, not real opportunity.
+Combined with the confirmed jurisdiction block below, this track does not
 support a conclusion that this strategy is both accessible and profitable
-from Australia.
+from Australia — on the evidence gathered, it looks neither.
 
 ## Required gate before further work
 
