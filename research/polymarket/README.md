@@ -42,6 +42,19 @@ assessment in either direction. The "raw log" it showed does not match real
 parameter — both are treated as indications of promotional framing, not as
 evidence the strategy is fake.
 
+**Update, 8 December 2026 — economic viability now looks weak.** A
+trade-print proxy backtest initially flagged large theoretical
+opportunity (see
+[proxy backtest results](paper_trading/POLY-001_proxy_backtest_results.md)),
+but a one-hour *live order-book* poll — the actual resting best-ask on
+both sides, not a proxy — found **zero** instances of an exploitable
+sum-under-$1 window across 1,962 clean samples; the book averaged $1.01.
+The proxy's numbers are very likely an artifact of matching trade prints
+that were never simultaneously fillable, not real opportunity. Combined
+with the confirmed jurisdiction block below, this track does not currently
+support a conclusion that this strategy is both accessible and profitable
+from Australia.
+
 ## Required gate before further work
 
 1. ~~Resolve the jurisdiction conflict and confirm whether read-only
@@ -57,8 +70,9 @@ evidence the strategy is fake.
    which path was used, with its own stated biases.~~ **Done (proxy path),
    8 December 2026**: see
    [proxy backtest results](paper_trading/POLY-001_proxy_backtest_results.md).
-   The live-polling path is running now to cross-check the proxy's numbers
-   against real order-book data.
+   **The live-polling cross-check has since completed and found zero real
+   edge over a one-hour sample — see that document's "Live order-book
+   cross-check" section, which supersedes the proxy's dollar figures.**
 4. No order, wallet funding, or account creation at any point in this
    sequence. That is a separate, later decision this track does not make.
 
@@ -68,10 +82,13 @@ evidence the strategy is fake.
 - [Data availability](feasibility/POLY-001_data_availability.md)
 - [Source register](sources/source_register.md)
 - [Proxy backtest results](paper_trading/POLY-001_proxy_backtest_results.md) —
-  **8 December 2026**: first-pass numbers from the retrospective trade-print
-  proxy, a sensitivity/double-counting check, and a live order-book poller
-  running to get a real-time, non-proxy read. Simulation/data-reconnaissance
-  only, consistent with the gate below — no account, order, or capital.
+  **8 December 2026**: trade-print proxy flagged ~$16k/24h of theoretical
+  opportunity on `btc-updown-5m`; a one-hour live order-book poll
+  (1,962 snapshots, zero errors) found **zero** instances of an actual
+  exploitable edge, with best-ask sums averaging $1.01. Read this document
+  before citing any dollar figure from this track — the proxy numbers are
+  superseded by the live-poll null result. Simulation/data-reconnaissance
+  only — no account, order, or capital anywhere in this track.
 
 ## Relationship to other tracks
 

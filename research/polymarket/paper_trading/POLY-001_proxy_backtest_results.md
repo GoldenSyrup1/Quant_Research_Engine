@@ -104,17 +104,48 @@ specific number, screenshot, or timeline is genuine.
   Nothing in this document changes that; these are data-reconnaissance
   numbers only, consistent with POLY-001's required gate.
 
-## What's running now
+## Live order-book cross-check — the proxy numbers above do not hold up
 
-A forward-looking live order-book poller
-(`research/polymarket/src/live_poller.py`) is running against the
-`btc-updown-5m` series, polling the public `/book` endpoint every 3 seconds
-and logging raw best-ask-on-both-sides snapshots to
+A forward-looking live order-book poller (`research/polymarket/src/live_poller.py`)
+ran for a full hour (8 December 2026, ~01:14–02:14 UTC) against the current
+`btc-updown-5m` markets, polling the public `/book` endpoint every 3 seconds
+and logging the real best ask on both outcome tokens at each poll to
 `research/polymarket/results/live_poll_5m.jsonl`. Unlike the proxy above,
-this sees the actual resting ask on both sides at each poll — it can
-directly answer "was `best_ask(Up) + best_ask(Down) < $1` right now" with no
-timestamp-matching heuristic. Results from this run will be added here once
-it completes.
+this sees the actual resting ask on both sides at the moment of each poll —
+it answers "was `best_ask(Up) + best_ask(Down) < $1` right now" directly,
+with no timestamp-matching heuristic at all.
+
+**Result: 1,962 valid snapshots, zero showed a positive edge.** The minimum
+`sum_best_asks` observed across the entire hour was exactly **$1.00**
+(breakeven, not an exploitable edge); the average was **$1.0101**, i.e. the
+two best asks typically summed to about a cent *over* a dollar — the book
+was consistently priced against this strategy, not favourably. This was
+checked for a logging bug (no errors, no null reads across all 1,962
+snapshots) — it is a clean null result, not missing data.
+
+**This materially changes the interpretation of the proxy numbers above.**
+The proxy flagged thousands of dollars of theoretical opportunity per day
+from matching near-simultaneous Up/Down *trade prints*; the live poll,
+watching the *actual resting order book* continuously for an hour, found
+none. The most likely explanation is the one flagged as unresolved in the
+sensitivity-check section above: two trade prints on opposite sides that
+land within a second of each other are not proof that both sides were
+simultaneously fillable by a new order submitter at those prices — by the
+time either taker's trade executed and printed, the opposite side's best
+ask may already have moved. Matching last-trade prices manufactures
+phantom arbitrage windows that the real order book never actually offered.
+
+**Conclusion: on this one-hour sample, the YES+NO merge-arb edge this
+track was opened to check does not appear to exist in practice for the
+`btc-updown-5m` series, at the level visible to a public read-only observer.**
+This does not rule out: (a) a genuine edge existing only for the first
+mover who can react faster than the public book updates (would require
+measuring book-update latency, not done here), (b) the edge existing on
+`btc-updown-15m` or other Polymarket markets not sampled, or (c) the
+one-hour window being unrepresentative. It does mean the proxy backtest's
+headline dollar figures above should not be read as a credible estimate of
+real, capturable profit — they are superseded by this result as the better
+evidence, and are kept above only for the methodological record.
 
 ## Code
 
