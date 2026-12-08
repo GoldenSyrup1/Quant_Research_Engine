@@ -1,10 +1,12 @@
 # POLY-001 — Polymarket merge-arbitrage feasibility
 
-**Status:** documentation-first feasibility assessment, 8 December 2026. No
-Polymarket account, wallet connection, API credential, data subscription, or
-order has been created as part of POLY-001. This track was opened to check a
-specific social-media claim (a Python bot reportedly earning $4,517 profit in
-six hours via Polymarket merge arbitrage), not to implement that bot.
+**Status: CLOSED, 8 December 2026.** No Polymarket account, wallet
+connection, API credential, data subscription, or order was created at any
+point in this track. This track was opened to check a specific
+social-media claim (a Python bot reportedly earning $4,517 profit in six
+hours via Polymarket merge arbitrage), not to implement that bot. It is
+closed with a double NO-GO: blocked on jurisdiction, and no real edge found
+in the data gathered. See "Why this is closed" below before reopening it.
 
 ## Executive assessment
 
@@ -58,6 +60,29 @@ prints that were never simultaneously fillable, not real opportunity.
 Combined with the confirmed jurisdiction block below, this track does not
 support a conclusion that this strategy is both accessible and profitable
 from Australia — on the evidence gathered, it looks neither.
+
+**Final check, 8 December 2026 — scope-widened and still nothing.** A third
+live poll ran against six of Polymarket's other highest-volume active
+markets (not BTC Up/Down), to check whether the no-edge finding was
+specific to these particular novelty markets. It wasn't: 610 valid
+readings, zero positive edge, `sum_best_asks` ranging $1.001–$1.006 (avg
+$1.0013) — if anything, a tighter and more consistent premium-over-$1 than
+either BTC Up/Down series. See the "Scope check" section of
+[proxy backtest results](paper_trading/POLY-001_proxy_backtest_results.md).
+
+## Why this is closed
+
+Three independent live polls (BTC Up/Down 5m, BTC Up/Down 15m at a faster
+interval, and six other high-volume markets), run at different times and
+cadences, all found the same thing: zero instances of an actual exploitable
+YES+NO sum-under-$1 window on Polymarket's public order book. Combined with
+the confirmed Australian jurisdiction block (order placement returns
+`blocked: true`), neither half of "accessible and profitable" holds. This
+track answers the question it was opened to check — the original
+$4,517-in-6-hours claim is neither verified nor plausible to reproduce from
+here — and does not justify further build-out (a real paper-trading ledger,
+account creation, or any execution path) without new evidence overturning
+one of these two findings.
 
 ## Required gate before further work
 

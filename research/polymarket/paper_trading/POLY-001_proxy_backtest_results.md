@@ -172,9 +172,35 @@ and when it does sit still it sits well above $1 (not under it).
 
 **Combined conclusion (both series, both poll speeds): no evidence of a
 real, capturable YES+NO merge-arb edge was found on BTC Up/Down markets in
-this sampling.** Point (b) above (other Polymarket market types) remains
-untested and is out of scope for this track, which was opened specifically
-to check the BTC Up/Down claim.
+this sampling.**
+
+## Scope check: does the no-edge finding hold outside BTC Up/Down?
+
+Point (b) above was tested too: six of Polymarket's other highest-24h-volume
+active binary markets as of 8 December 2026 (Fed rate-decision markets,
+"will Bitcoin dip to $40,000" — ordinary one-off markets, not a recurring
+series) were polled the same way for ~12 minutes
+(`research/polymarket/src/live_poller_generic.py`, logged to
+`research/polymarket/results/live_poll_other_markets.jsonl`).
+
+**Result: 732 snapshots (0 errors, 122 expected nulls from one thin-book
+market), 610 valid readings, zero positive edge.** `sum_best_asks` ranged
+from **$1.001 to $1.006**, averaging **$1.0013** — an even tighter, more
+consistent premium-over-$1 than either BTC Up/Down series showed. This is
+a small, short sample (6 markets, 12 minutes) and not a general survey of
+Polymarket, but it is consistent with the same pattern holding broadly: the
+combined best-ask side sits just above $1, not below it, across the
+markets sampled.
+
+**Overall conclusion across all three live polls (BTC Up/Down 5m, BTC
+Up/Down 15m, six other high-volume markets): no evidence anywhere sampled
+of a real, capturable YES+NO merge-arb edge on Polymarket's public order
+book.** This track's original question - whether a bot earning
+$4,517-in-6-hours via this mechanism is plausible from here - is answered:
+the mechanism is real, but nothing in this data suggests a public,
+read-only market participant from Australia could currently find or
+capture it at any meaningful scale, separate from the fact that execution
+is blocked from Australia regardless.
 
 ## Code
 
@@ -187,3 +213,5 @@ to check the BTC Up/Down claim.
 - `research/polymarket/src/proxy_backtest.py` — the proxy backtest results above.
 - `research/polymarket/src/live_poller.py` — both live polls (5m/3s and
   15m/1.5s) above.
+- `research/polymarket/src/live_poller_generic.py` — the six-other-markets
+  scope check above.
