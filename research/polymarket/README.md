@@ -52,9 +52,13 @@ evidence the strategy is fake.
 2. Data access is clear: choose and run one of the two data-availability
    paths (trade-print proxy or live polling window), log raw responses, and
    apply the data-acceptance checks before computing anything.
-3. Only after 1–2: produce an opportunity-frequency and realistic-fill-size
+3. ~~Only after 1–2: produce an opportunity-frequency and realistic-fill-size
    estimate, explicitly labelled as a proxy or a measured pilot depending on
-   which path was used, with its own stated biases.
+   which path was used, with its own stated biases.~~ **Done (proxy path),
+   8 December 2026**: see
+   [proxy backtest results](paper_trading/POLY-001_proxy_backtest_results.md).
+   The live-polling path is running now to cross-check the proxy's numbers
+   against real order-book data.
 4. No order, wallet funding, or account creation at any point in this
    sequence. That is a separate, later decision this track does not make.
 
@@ -63,6 +67,11 @@ evidence the strategy is fake.
 - [Jurisdiction and access feasibility](feasibility/POLY-001_jurisdiction_access.md)
 - [Data availability](feasibility/POLY-001_data_availability.md)
 - [Source register](sources/source_register.md)
+- [Proxy backtest results](paper_trading/POLY-001_proxy_backtest_results.md) —
+  **8 December 2026**: first-pass numbers from the retrospective trade-print
+  proxy, a sensitivity/double-counting check, and a live order-book poller
+  running to get a real-time, non-proxy read. Simulation/data-reconnaissance
+  only, consistent with the gate below — no account, order, or capital.
 
 ## Relationship to other tracks
 
